@@ -1,15 +1,19 @@
 # -*- coding: utf-8 -*-
 
-version_major = 0
-version_minor = 2
-version_micro = 2
-version_extra = ''
+import importlib.metadata
 
-# Format expected by setup.py and doc/source/conf.py: string of form "X.Y.Z"
-__version__ = "%s.%s.%s%s" % (version_major,
-                              version_minor,
-                              version_micro,
-                              version_extra)
+
+try:
+    __version__ = importlib.metadata.__version__ = importlib.metadata.version(
+        "colorado"
+    )
+except importlib.metadata.PackageNotFoundError:
+    __version__ = None
+
+version_num = [int(x) for x in __version__.split('.')]
+version_major, version_minor, version_micro = version_num[:3]
+version_extra = '' if len(version_num) < 4 else version_num[3]
+
 CLASSIFIERS = [
     "Programming Language :: Python",
     "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
