@@ -10,9 +10,10 @@ try:
 except importlib.metadata.PackageNotFoundError:
     __version__ = None
 
-version_num = [int(x) for x in __version__.split('.')]
-version_major, version_minor, version_micro = version_num[:3]
-version_extra = '' if len(version_num) < 4 else version_num[3]
+version_list = __version__.split('.')
+version_num = [int(x) for x in version_list[:3]]
+version_major, version_minor, version_micro = version_num
+version_extra = '' if len(version_list) < 4 else version_list[3]
 
 CLASSIFIERS = [
     "Programming Language :: Python",
