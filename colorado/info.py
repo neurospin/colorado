@@ -4,9 +4,7 @@ import importlib.metadata
 
 
 try:
-    __version__ = importlib.metadata.__version__ = importlib.metadata.version(
-        "colorado"
-    )
+    __version__ = importlib.metadata.version("colorado")
 except importlib.metadata.PackageNotFoundError:
     __version__ = None
 
